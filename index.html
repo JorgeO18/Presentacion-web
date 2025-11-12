@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exposición - Seguridad Web</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Portada -->
+    <section id="portada" class="portada">
+        <div class="portada-content">
+            <h1 class="titulo-principal">Seguridad Web</h1>
+            <h2 class="subtitulo">Buenas Prácticas y Protección Digital</h2>
+            <div class="integrantes">
+                <div class="integrante-box">
+                    <input type="text" class="nombre-input" placeholder="Jorge E. Ortega Arroyo" id="nombre1">
+                </div>
+                <div class="integrante-box">
+                    <input type="text" class="nombre-input" placeholder="Ángel David Rivero Domínguez" id="nombre2">
+                </div>
+                <div class="integrante-box">
+                    <input type="text" class="nombre-input" placeholder="Carlos Mario Ojeda Valderrama" id="nombre3">
+                </div>
+                <div class="integrante-box">
+                    <input type="text" class="nombre-input" placeholder="Juan Carlos Gómez mesa" id="nombre4">
+                </div>
+            </div>
+            <button class="btn-iniciar" onclick="iniciarExposicion()">Iniciar Exposición</button>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main id="contenido" class="contenido oculto">
+        <!-- Navegación -->
+        <nav class="nav-bar">
+            <button class="nav-btn active" onclick="mostrarSeccion(0)">HTTPS</button>
+            <button class="nav-btn" onclick="mostrarSeccion(1)">Contraseñas</button>
+            <button class="nav-btn" onclick="mostrarSeccion(2)">Validación</button>
+            <button class="nav-btn" onclick="mostrarSeccion(3)">Actualizaciones</button>
+        </nav>
+
+        <!-- Sección 1: HTTPS -->
+        <section class="seccion activa" data-index="0">
+            <div class="seccion-content">
+                <div class="icono-grande">🔒</div>
+                <h1 class="seccion-titulo">Uso de HTTPS (SSL/TLS)</h1>
+                <div class="persona-info">
+                    <p class="persona-nombre" id="persona1-nombre"></p>
+                </div>
+                <div class="contenido-tema">
+                    <h2 class="idea-principal">Idea Principal</h2>
+                    <p class="idea-texto">Proteger la comunicación entre el navegador y el servidor mediante cifrado y autenticación, garantizando que los datos transmitidos no puedan ser interceptados, modificados o suplantados por terceros malintencionados.</p>
+                    
+                    <div class="puntos">
+                        <div class="punto">
+                            <span class="punto-icono">🔐</span>
+                            <p><strong>Cifrado de datos:</strong> HTTPS cifra los datos transmitidos usando protocolos como TLS 1.2 o 1.3, evitando espionaje y robo de información sensible. Los datos se convierten en un formato ilegible para cualquier interceptor.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">✓</span>
+                            <p><strong>Autenticación:</strong> El certificado SSL/TLS autentica el sitio web, verificando que realmente pertenece a la entidad que dice ser. Esto previene ataques de suplantación de identidad (phishing).</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🔒</span>
+                            <p><strong>Indicadores visuales:</strong> Un candado en la barra del navegador indica conexión segura. Los navegadores modernos también muestran advertencias cuando un sitio no es seguro.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">⚠️</span>
+                            <p><strong>Uso obligatorio:</strong> Siempre debe usarse en login, pagos, datos personales, formularios y cualquier transmisión de información sensible. Google penaliza sitios sin HTTPS en los resultados de búsqueda.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🌐</span>
+                            <p><strong>Beneficios adicionales:</strong> Mejora el SEO, aumenta la confianza del usuario, protege contra ataques Man-in-the-Middle (MITM) y es requerido por estándares como PCI DSS para transacciones de pago.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">📊</span>
+                            <p><strong>Estadísticas:</strong> Más del 95% del tráfico web ahora usa HTTPS. Los navegadores marcan como "No seguro" cualquier sitio que no lo implemente.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ejemplo">
+                        <h3>Ejemplos Prácticos:</h3>
+                        <p><strong>URL segura:</strong> <code>https://www.ejemplo.com</code> en lugar de <code>http://www.ejemplo.com</code></p>
+                        <p><strong>Puertos:</strong> HTTPS usa el puerto 443, mientras que HTTP usa el 80.</p>
+                        <p><strong>Certificados:</strong> Let's Encrypt ofrece certificados SSL gratuitos, facilitando la adopción de HTTPS.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Gestión de Contraseñas -->
+        <section class="seccion" data-index="1">
+            <div class="seccion-content">
+                <div class="icono-grande">🔐</div>
+                <h1 class="seccion-titulo">Gestión Segura de Contraseñas</h1>
+                <div class="persona-info">
+                    <p class="persona-nombre" id="persona2-nombre"></p>
+                </div>
+                <div class="contenido-tema">
+                    <h2 class="idea-principal">Idea Principal</h2>
+                    <p class="idea-texto">Proteger las credenciales de usuarios mediante técnicas criptográficas avanzadas, políticas de seguridad robustas y autenticación multifactor, garantizando que incluso en caso de filtración de datos, las contraseñas permanezcan seguras.</p>
+                    
+                    <div class="puntos">
+                        <div class="punto">
+                            <span class="punto-icono">🚫</span>
+                            <p><strong>Nunca texto plano:</strong> Las contraseñas nunca deben guardarse en texto plano. Si la base de datos es comprometida, los atacantes tendrían acceso inmediato a todas las cuentas.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🔑</span>
+                            <p><strong>Hashing con salt:</strong> Se deben usar algoritmos de hashing seguros como bcrypt, Argon2 o scrypt con valores "salt" únicos por contraseña. El salt previene ataques de diccionario y tablas rainbow.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">📋</span>
+                            <p><strong>Políticas de contraseñas:</strong> Requerir mínimo 12 caracteres, combinación de mayúsculas, minúsculas, números y símbolos. Implementar verificación de contraseñas comunes o comprometidas (usando bases de datos como Have I Been Pwned).</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🔒</span>
+                            <p><strong>Autenticación multifactor (2FA/MFA):</strong> Agregar una capa adicional de seguridad mediante códigos SMS, aplicaciones autenticadoras (Google Authenticator, Authy) o tokens físicos. Reduce el riesgo en 99.9%.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">⏱️</span>
+                            <p><strong>Rate limiting:</strong> Limitar intentos de login fallidos (ej: 5 intentos) y bloquear temporalmente la cuenta para prevenir ataques de fuerza bruta.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🔄</span>
+                            <p><strong>Rotación de contraseñas:</strong> Recomendar cambiar contraseñas periódicamente y especialmente después de sospechas de compromiso.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">📱</span>
+                            <p><strong>Gestores de contraseñas:</strong> Promover el uso de gestores como LastPass, 1Password o Bitwarden para generar y almacenar contraseñas únicas y complejas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ejemplo">
+                        <h3>Ejemplos Prácticos:</h3>
+                        <p><strong>Implementación:</strong> Los sitios grandes (Google, Facebook, GitHub) usan bcrypt con salt aleatorio único para cada contraseña, haciendo imposible revertir el hash incluso si se obtiene la base de datos.</p>
+                        <p><strong>Código ejemplo:</strong> <code>bcrypt.hash(password, saltRounds, callback)</code> - Genera un hash seguro con salt automático.</p>
+                        <p><strong>Estadística:</strong> El 81% de las violaciones de datos se deben a contraseñas débiles o robadas. Implementar 2FA reduce este riesgo drásticamente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Validación y Control de Acceso -->
+        <section class="seccion" data-index="2">
+            <div class="seccion-content">
+                <div class="icono-grande">🧩</div>
+                <h1 class="seccion-titulo">Validación y Control de Acceso</h1>
+                <div class="persona-info">
+                    <p class="persona-nombre" id="persona3-nombre"></p>
+                </div>
+                <div class="contenido-tema">
+                    <h2 class="idea-principal">Idea Principal</h2>
+                    <p class="idea-texto">Implementar múltiples capas de validación y control de acceso para prevenir ataques por entradas maliciosas, proteger contra vulnerabilidades comunes y garantizar que solo usuarios autorizados accedan a recursos específicos según sus roles y permisos.</p>
+                    
+                    <div class="puntos">
+                        <div class="punto">
+                            <span class="punto-icono">✅</span>
+                            <p><strong>Validación exhaustiva:</strong> Validar todo lo que ingresa el usuario (formularios, URLs, parámetros, headers) tanto en el cliente como en el servidor. Usar whitelist en lugar de blacklist para mayor seguridad.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🛡️</span>
+                            <p><strong>Prevención de inyecciones:</strong> Proteger contra SQL Injection (usar prepared statements), XSS Cross-Site Scripting (escapar/validar inputs), Command Injection y otros tipos de inyección. Sanitizar todas las entradas.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">👥</span>
+                            <p><strong>Control de acceso basado en roles (RBAC):</strong> Implementar un sistema de roles y permisos granular. No permitir que un usuario normal acceda a un panel de administrador. Usar el principio de menor privilegio.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🔐</span>
+                            <p><strong>Gestión segura de sesiones:</strong> Usar tokens seguros (JWT con firma), implementar timeout de sesión, invalidar sesiones al cerrar sesión, usar cookies HttpOnly y Secure, y rotar tokens de sesión periódicamente.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🔍</span>
+                            <p><strong>CSRF Protection:</strong> Implementar tokens CSRF para prevenir ataques Cross-Site Request Forgery. Validar el origen de las peticiones usando SameSite cookies.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">📝</span>
+                            <p><strong>Logging y monitoreo:</strong> Registrar intentos de acceso no autorizados, cambios de permisos y actividades sospechosas. Monitorear patrones anómalos de acceso.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🚨</span>
+                            <p><strong>Rate limiting y throttling:</strong> Limitar el número de peticiones por IP/usuario para prevenir abuso, fuerza bruta y ataques DDoS. Implementar CAPTCHA después de varios intentos fallidos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ejemplo">
+                        <h3>Ejemplos Prácticos:</h3>
+                        <p><strong>Control de acceso:</strong> No permitir que un usuario normal acceda a <code>/admin/dashboard</code> - verificar permisos antes de servir el recurso.</p>
+                        <p><strong>SQL Injection:</strong> Usar <code>prepared statements</code> en lugar de concatenar strings: <code>SELECT * FROM users WHERE id = ?</code> en lugar de <code>SELECT * FROM users WHERE id = '{id}'</code></p>
+                        <p><strong>XSS:</strong> Escapar HTML: convertir <code>&lt;script&gt;</code> a <code>&amp;lt;script&amp;gt;</code> o usar bibliotecas como DOMPurify para sanitizar contenido.</p>
+                        <p><strong>Estadísticas:</strong> El 94% de las aplicaciones web tienen vulnerabilidades de validación. El 65% de los ataques exitosos involucran inyección de código.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Actualizaciones y Copias de Seguridad -->
+        <section class="seccion" data-index="3">
+            <div class="seccion-content">
+                <div class="icono-grande">⚙️</div>
+                <h1 class="seccion-titulo">Actualizaciones y Copias de Seguridad</h1>
+                <div class="persona-info">
+                    <p class="persona-nombre" id="persona4-nombre"></p>
+                </div>
+                <div class="contenido-tema">
+                    <h2 class="idea-principal">Idea Principal</h2>
+                    <p class="idea-texto">Mantener el sistema protegido mediante actualizaciones constantes y garantizar la recuperabilidad mediante estrategias de respaldo robustas, asegurando la continuidad del negocio incluso ante fallos, ataques cibernéticos o desastres naturales.</p>
+                    
+                    <div class="puntos">
+                        <div class="punto">
+                            <span class="punto-icono">🔄</span>
+                            <p><strong>Actualizaciones regulares:</strong> Actualizar el software, librerías, dependencias, sistemas operativos y frameworks evita vulnerabilidades conocidas. Usar herramientas como Dependabot, Snyk o npm audit para detectar dependencias vulnerables automáticamente.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">💾</span>
+                            <p><strong>Estrategia de backups (3-2-1):</strong> Realizar backups regulares siguiendo la regla 3-2-1: 3 copias totales, 2 en medios diferentes, 1 fuera del sitio. Protege frente a fallos, ransomware, errores humanos y desastres naturales.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">☁️</span>
+                            <p><strong>Almacenamiento seguro:</strong> Guardar copias en lugares seguros (nube con cifrado, servidores remotos, almacenamiento físico fuera del sitio). Usar cifrado para backups sensibles y controlar accesos.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">✔️</span>
+                            <p><strong>Pruebas de recuperación:</strong> Probar los backups regularmente (mensual o trimestral) mediante ejercicios de restauración completos. Un backup que no se puede restaurar no es útil. Documentar procedimientos de recuperación.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">📅</span>
+                            <p><strong>Automatización:</strong> Automatizar backups diarios/semanales y notificaciones de actualizaciones críticas. Implementar monitoreo de integridad de backups y alertas de fallos.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🔐</span>
+                            <p><strong>Versionado y retención:</strong> Mantener múltiples versiones de backups (incrementales y completos) con políticas de retención claras (ej: 30 días diarios, 12 meses mensuales). Protege contra corrupción de datos.</p>
+                        </div>
+                        <div class="punto">
+                            <span class="punto-icono">🚨</span>
+                            <p><strong>Plan de recuperación ante desastres (DRP):</strong> Documentar procedimientos detallados para recuperación, definir RTO (Recovery Time Objective) y RPO (Recovery Point Objective), y realizar simulacros periódicos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ejemplo">
+                        <h3>Ejemplos Prácticos:</h3>
+                        <p><strong>Actualizaciones:</strong> Actualizar WordPress y plugins reduce el riesgo de ataques comunes. El 39% de los sitios comprometidos usaban versiones desactualizadas de WordPress.</p>
+                        <p><strong>Backup automático:</strong> Usar herramientas como <code>mysqldump</code>, <code>pg_dump</code> o servicios como AWS Backup, Google Cloud Backup para automatizar respaldos.</p>
+                        <p><strong>Estadísticas:</strong> El 93% de las empresas que pierden datos durante 10 días o más quiebran en el primer año. El 60% de las pequeñas empresas que sufren pérdida de datos cierran en 6 meses.</p>
+                        <p><strong>Costo:</strong> El costo promedio de recuperación de datos es $141,000, mientras que un sistema de backup robusto cuesta una fracción de eso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botón para volver a la portada -->
+        <button class="btn-volver" onclick="volverPortada()">← Volver a Portada</button>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
+
